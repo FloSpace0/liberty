@@ -9,6 +9,7 @@ FPS = 30  # 30 FPS dimezzano il carico CPU sul Pi Zero W
 
 
 def main():
+    pygame.mixer.pre_init(frequency=22050, size=-16, channels=1, buffer=512)
     pygame.init()
 
     # Su Pi Zero W, senza desktop environment (framebuffer/KMS), puoi usare pygame.FULLSCREEN
@@ -37,6 +38,14 @@ def main():
     offset_x, offset_y = 0, 0
     needs_scaling = False
 
+    # Sound load
+    snd_click = load_sound(
+        "assets/sounds/mixkit-winning-a-coin-video-game-2069.wav", volume=0.5
+    )
+    snd_confirm = load_sound(
+        "assets/sounds/mixkit-bonus-earned-in-video-game-2058.wav", volume=0.7
+    )
+
     while running:
         # Gestione Eventi
         for event in pygame.event.get():
@@ -47,6 +56,11 @@ def main():
                     running = False
                 elif event.key == pygame.K_F11:
                     pygame.display.toggle_fullscreen()
+                elif event.key in (pygame.K_UP, pygame.K_DOWN):
+                    play_sound(snd_click)
+                elif event.key == pygame.K_RETURN:
+                    play_sound(snd_confirm)
+
             elif event.type == pygame.VIDEORESIZE:
                 # Ricalcoliamo le proporzioni SOLO quando la finestra viene ridimensionata
                 win_w, win_h = event.w, event.h
@@ -78,6 +92,22 @@ def main():
 
     pygame.quit()
     sys.exit()
+
+
+def load_sound(path, volume=0.6):
+    # loaging a file audio .wav
+    try:
+        sound = pygame.mixer.Sound(path)
+        sound.set_volume(volume)
+        return sound
+    except (pygame.error, FileNotFoundError):
+        return None
+
+
+def play_sound(sound):
+    # Plays the sound only if it is okay
+    if sound:
+        sound.play()
 
 
 if __name__ == "__main__":
