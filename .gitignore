@@ -1,0 +1,59 @@
+# Ambienti virtuali (nascosti e non)
+venv/
+.env/
+venv/
+env/
+
+# File di configurazione con password o chiavi API
+.env
+.env.*
+
+# Cache e file compilati di Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Cartelle di test, lint e build
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Database locali
+*.db
+*.sqlite
+*.sqlite3
+
+# File locali del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+.*.un~
+.netrwhist
+Session.vim
+.nvim.lua
+.nvimlog
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# PyCharm / JetBrains
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Emacs
+\#*\#
+.\#*
