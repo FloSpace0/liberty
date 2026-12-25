@@ -16,7 +16,8 @@ def main():
 
     # Su Raspberry Pi con display collegato senza desktop puoi usare pygame.FULLSCREEN
     # Se invece usi il desktop o testi su PC, lascia pygame.RESIZABLE
-    screen = pygame.display.set_mode((VIRTUAL_WIDTH, VIRTUAL_HEIGHT), pygame.FULLSCREEN)
+    # 1. Usa (0, 0) con FULLSCREEN per mantenere la risoluzione nativa del monitor
+    screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
     pygame.display.set_caption("Liberty - Test Animazione")
 
     # .convert() ottimizza il trasferimento pixel verso lo schermo
