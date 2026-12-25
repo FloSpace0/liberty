@@ -11,17 +11,33 @@ BALL_IMAGE_PATH = (
 BALL_SIZE = (32, 32)  # Dimensione a cui ridimensionare l'immagine (se serve)
 
 
+def calcola_scaling(win_w, win_h):
+    """Calcola dimensioni e offset per centrare il canvas mantenendo le proporzioni."""
+    if (win_w, win_h) != (VIRTUAL_WIDTH, VIRTUAL_HEIGHT):
+        scale = min(win_w / VIRTUAL_WIDTH, win_h / VIRTUAL_HEIGHT)
+        scaled_w = int(VIRTUAL_WIDTH * scale)
+        scaled_h = int(VIRTUAL_HEIGHT * scale)
+        offset_x = (win_w - scaled_w) // 2
+        offset_y = (win_h - scaled_h) // 2
+        return scaled_w, scaled_h, offset_x, offset_y, True
+    return VIRTUAL_WIDTH, VIRTUAL_HEIGHT, 0, 0, False
+
+
 def main():
     pygame.init()
 
-    # Su Raspberry Pi con display collegato senza desktop puoi usare pygame.FULLSCREEN
-    # Se invece usi il desktop o testi su PC, lascia pygame.RESIZABLE
-    # 1. Usa (0, 0) con FULLSCREEN per mantenere la risoluzione nativa del monitor
+    # Avvia direttamente in fullscreen alla risoluzione nativa del monitor
     screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
     pygame.display.set_caption("Liberty - Test Animazione")
 
     # .convert() ottimizza il trasferimento pixel verso lo schermo
     canvas = pygame.Surface((VIRTUAL_WIDTH, VIRTUAL_HEIGHT)).convert()
+
+    # Calcola SUBITO lo scaling per riempire lo schermo sin dal primo frame
+    win_w, win_h = screen.get_size()
+    scaled_w, scaled_h, offset_x, offset_y, needs_scaling = calcola_scaling(
+        win_w, win_h
+    )
 
     # Caricamento immagine della pallina con fallback
     try:
@@ -55,11 +71,6 @@ def main():
     clock = pygame.time.Clock()
     running = True
 
-    # Variabili per lo scaling
-    scaled_w, scaled_h = VIRTUAL_WIDTH, VIRTUAL_HEIGHT
-    offset_x, offset_y = 0, 0
-    needs_scaling = False
-
     while running:
         # dt = secondi trascorsi dall'ultimo frame (evita scatti se la CPU rallenta)
         dt = clock.tick(FPS_TARGET) / 1000.0
@@ -73,17 +84,14 @@ def main():
                     running = False
                 elif event.key == pygame.K_F11:
                     pygame.display.toggle_fullscreen()
+                    win_w, win_h = screen.get_size()
+                    scaled_w, scaled_h, offset_x, offset_y, needs_scaling = (
+                        calcola_scaling(win_w, win_h)
+                    )
             elif event.type == pygame.VIDEORESIZE:
-                win_w, win_h = event.w, event.h
-                if (win_w, win_h) != (VIRTUAL_WIDTH, VIRTUAL_HEIGHT):
-                    scale = min(win_w / VIRTUAL_WIDTH, win_h / VIRTUAL_HEIGHT)
-                    scaled_w = int(VIRTUAL_WIDTH * scale)
-                    scaled_h = int(VIRTUAL_HEIGHT * scale)
-                    offset_x = (win_w - scaled_w) // 2
-                    offset_y = (win_h - scaled_h) // 2
-                    needs_scaling = True
-                else:
-                    needs_scaling = False
+                scaled_w, scaled_h, offset_x, offset_y, needs_scaling = calcola_scaling(
+                    event.w, event.h
+                )
 
         # 2. Aggiornamento fisica (rimbalzo)
         pos_x += vel_x * dt
