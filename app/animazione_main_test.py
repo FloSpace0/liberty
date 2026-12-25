@@ -63,6 +63,9 @@ def main():
         # dt = secondi trascorsi dall'ultimo frame (evita scatti se la CPU rallenta)
         dt = clock.tick(FPS_TARGET) / 1000.0
 
+        # SOLO PER TEST RASPBERRY FULLSCREEN
+        pygame.display.toggle_fullscreen()
+
         # 1. Eventi
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
