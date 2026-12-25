@@ -16,7 +16,7 @@ def main():
 
     # Su Raspberry Pi con display collegato senza desktop puoi usare pygame.FULLSCREEN
     # Se invece usi il desktop o testi su PC, lascia pygame.RESIZABLE
-    screen = pygame.display.set_mode((VIRTUAL_WIDTH, VIRTUAL_HEIGHT), pygame.RESIZABLE)
+    screen = pygame.display.set_mode((VIRTUAL_WIDTH, VIRTUAL_HEIGHT), pygame.FULLSCREEN)
     pygame.display.set_caption("Liberty - Test Animazione")
 
     # .convert() ottimizza il trasferimento pixel verso lo schermo
@@ -62,9 +62,6 @@ def main():
     while running:
         # dt = secondi trascorsi dall'ultimo frame (evita scatti se la CPU rallenta)
         dt = clock.tick(FPS_TARGET) / 1000.0
-
-        # SOLO PER TEST RASPBERRY FULLSCREEN
-        pygame.display.toggle_fullscreen()
 
         # 1. Eventi
         for event in pygame.event.get():
