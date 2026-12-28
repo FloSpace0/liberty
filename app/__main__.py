@@ -65,8 +65,9 @@ def main():
 
     # Inizializzazione dati utili per DATA BASE DB
     init_db()
-    pg = "Error"
+    pg = "Error PG not named"
     pg = carica_personaggio("Alex")
+    valore_int = str(pg["stat_int"]) if pg else "N/A"
 
     if not IS_HEADLESS:
         print("[INFO] Modalità GRAFICA attiva (PC / Display).")
@@ -86,7 +87,7 @@ def main():
 
         # 1. PRE-CARICAMENTO RISORSE (fuori dal loop!)
         font = pygame.font.SysFont(None, 28)
-        title_surf = font.render(str(pg["stat_int"]), True, (255, 255, 255))
+        title_surf = font.render(str(valore_int), True, (255, 255, 255))
         title_rect = title_surf.get_rect(
             center=(VIRTUAL_WIDTH // 2, VIRTUAL_HEIGHT // 2)
         )
