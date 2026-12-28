@@ -3,6 +3,7 @@ import platform
 import select
 import sys
 import pygame
+from db_main_test import init_db, carica_personaggio, modifica_stat
 
 # --- RILEVAMENTO AUTOMATICO DELL'AMBIENTE ---
 # True se siamo su Linux senza server grafico (tipico di SSH sul Raspberry Pi)
@@ -19,10 +20,10 @@ if IS_HEADLESS:
 APP_NAME = "Liberty"
 VIRTUAL_WIDTH = 320
 VIRTUAL_HEIGHT = 240
-FPS = 30  # 30 FPS dimezzano il carico CPU sul Pi Zero W
+FPS = 30  # 30 FPS dimezzano il carico CPU sul Pi Zero W01
 
 
-def load_sound(path, volume=0.6):
+def load_sound(path, volume=0.01):
     # Caricamento di un file audio .wav in sicurezza
     try:
         sound = pygame.mixer.Sound(path)
@@ -62,6 +63,11 @@ def main():
     offset_x, offset_y = 0, 0
     needs_scaling = False
 
+    # Inizializzazione dati utili per DATA BASE DB
+    init_db()
+    pg = "Error"
+    pg = carica_personaggio("Alex")
+
     if not IS_HEADLESS:
         print("[INFO] Modalità GRAFICA attiva (PC / Display).")
         print(
@@ -80,7 +86,7 @@ def main():
 
         # 1. PRE-CARICAMENTO RISORSE (fuori dal loop!)
         font = pygame.font.SysFont(None, 28)
-        title_surf = font.render("Liberty App", True, (255, 255, 255))
+        title_surf = font.render(str(pg["stat_int"]), True, (255, 255, 255))
         title_rect = title_surf.get_rect(
             center=(VIRTUAL_WIDTH // 2, VIRTUAL_HEIGHT // 2)
         )
@@ -93,6 +99,7 @@ def main():
 
     try:
         while running:
+            pg["stat_int"]
             # 1. Gestione Eventi Pygame
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
