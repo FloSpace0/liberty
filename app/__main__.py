@@ -4,7 +4,21 @@ import select
 import sys
 import pygame
 from db_main_test import init_db, carica_personaggio, modifica_stat
+from config import load_config, save_config, get_active_colors
 
+# Caricamento impostazioni
+cfg = load_config()
+colors = get_active_colors(cfg)
+
+bg_color = colors["bg"]
+box_color = colors["box"]
+text_color = colors["text"]
+accent_color = colors["accent"]
+
+# Esempio per cambiare tema e salvarlo subito (es. quando premi un tasto nelle impostazioni):
+# cfg["theme"] = "pipboy"
+# save_config(cfg)
+# colors = get_active_colors(cfg)
 # --- RILEVAMENTO AUTOMATICO DELL'AMBIENTE ---
 # True se siamo su Linux senza server grafico (tipico di SSH sul Raspberry Pi)
 IS_HEADLESS = (
@@ -41,6 +55,10 @@ def play_sound(sound):
 
 
 def main():
+    cfg["theme"] = "pipboy"
+    save_config(cfg)
+    colors = get_active_colors(cfg)
+
     pygame.mixer.pre_init(frequency=22050, size=-16, channels=1, buffer=512)
     pygame.init()
 
